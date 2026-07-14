@@ -1,5 +1,7 @@
 # Hybrid Encryption Cloud Storage
 
+> © 2026 Ayush Jha. This project is associated with a published research paper and is shared for academic and demonstration purposes only. Unauthorized commercial use, redistribution, or reproduction without permission is prohibited.
+
 A secure file encryption and storage web app deployed on **AWS Elastic Beanstalk**, using multiple hybrid encryption algorithms. Files are encrypted before upload and can only be decrypted on download.
 
 **Live Demo**: http://secure-cloud-env.eba-w997kjcm.us-east-1.elasticbeanstalk.com
@@ -29,6 +31,16 @@ A secure file encryption and storage web app deployed on **AWS Elastic Beanstalk
 | Blowfish (448-bit) | Blowfish CBC with 448-bit key and PKCS padding |
 | ChaCha20 (256-bit) | ChaCha20 stream cipher with 256-bit key |
 | RSA-2048 + AES (hybrid) | RSA-2048 encrypts a random AES-256-GCM session key |
+
+---
+
+## Screenshots
+
+### Upload Page
+![Upload Page](images/upload.png)
+
+### Encrypted File View
+![Encrypted File View](images/encrypted.png)
 
 ---
 
@@ -110,7 +122,10 @@ eb create secure-cloud-env --single --envvars S3_BUCKET=...,DYNAMODB_TABLE=...,A
 eb deploy
 ```
 
-IAM role `aws-elasticbeanstalk-ec2-role` requires:
-- `AmazonS3FullAccess`
-- `AmazonDynamoDBFullAccess`
-- `SecretsManagerReadWrite`
+---
+
+## License
+
+© 2026 Ayush Jha. All rights reserved.
+
+This project is published in association with *"Secure Hybrid Encryption Framework for Cloud-Based File Protection and Demand Forecasting on AWS EC2"* at **Next-Gen Engineering and Technology (ICNEXT-2026)**. You may view and reference this code for academic purposes. Commercial use, redistribution, or derivative works require explicit written permission from the author.
