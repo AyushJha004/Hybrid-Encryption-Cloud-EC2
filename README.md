@@ -1,4 +1,4 @@
-# Hybrid Encryption Cloud Storage
+# CipherVault-AWS
 
 > © 2026 Ayush Jha. This project is associated with a published research paper and is shared for academic and demonstration purposes only. Unauthorized commercial use, redistribution, or reproduction without permission is prohibited.
 
