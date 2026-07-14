@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Secure Cloud Storage - View Encrypted</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+      .card {
+        max-width: 720px;
+        margin: 40px auto;
+        padding: 32px;
+      }
+      .meta {
+        display: flex;
+        gap: 24px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.5);
+      }
+      .meta span {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .hex-viewer {
+        background: rgba(0, 0, 0, 0.4);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 10px;
+        padding: 20px;
+        font-family: monospace;
+        font-size: 13px;
+        color: #4e9af1;
+        line-height: 1.8;
+        word-break: break-all;
+        overflow-x: auto;
+        margin-bottom: 16px;
+      }
+      .hex-row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 2px;
+      }
+      .hex-offset {
+        color: rgba(255, 255, 255, 0.25);
+        min-width: 48px;
+        font-size: 11px;
+      }
+      .hex-data {
+        color: #4e9af1;
+        letter-spacing: 0.5px;
+      }
+      .truncated-note {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.35);
+        text-align: center;
+        margin-bottom: 20px;
+        font-style: italic;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          opacity 0.3s,
+          transform 0.2s;
+        margin: 6px;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #4e9af1, #2575fc);
+        color: white;
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+      h2 {
+        margin-bottom: 8px;
+      }
+      .subtitle {
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 13px;
+        margin-bottom: 24px;
+      }
+      .actions {
+        margin-top: 24px;
+        text-align: center;
+      }
+      .lock-icon {
+        font-size: 36px;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container card">
+      <div class="lock-icon">🔒</div>
+      <h2>Encrypted File Contents</h2>
+      <p class="subtitle">
+        This is the raw encrypted payload stored locally for {{ filename }}.
+      </p>
+
+      <div class="meta">
+        <span>📦 Size: {{ size_bytes }} bytes</span>
+        <span>🔑 Encrypted with local AES-GCM or XOR</span>
+      </div>
+
+      <div class="hex-viewer">
+        {% for chunk in chunks %}
+        <div class="hex-row">
+          <span class="hex-offset">{{ '%04x' % (loop.index0 * 32) }}</span>
+          <span class="hex-data">{{ chunk }}</span>
+        </div>
+        {% endfor %}
+      </div>
+
+      {% if truncated %}
+      <p class="truncated-note">
+        Showing first 1024 bytes of {{ size_bytes }} total bytes
+      </p>
+      {% endif %}
+
+      <div class="actions">
+        <a href="/download/{{ file_id }}" class="btn btn-primary"
+          >Download Decrypted File</a
+        >
+        <a href="/" class="btn btn-secondary">Upload Another File</a>
+      </div>
+      <p class="footer-text">Protected with local AES-GCM or XOR encryption</p>
+    </div>
+  </body>
+</html>

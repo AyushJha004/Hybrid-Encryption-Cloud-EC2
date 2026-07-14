@@ -1,0 +1,220 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Secure Cloud Storage</title>
+    <link rel="stylesheet" href="/static/style.css" />
+
+    <style>
+      .success-icon {
+        font-size: 50px;
+        margin-bottom: 15px;
+      }
+      h2 {
+        margin-bottom: 10px;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 25px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition:
+          opacity 0.3s,
+          transform 0.2s;
+        margin: 8px;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #4e9af1, #2575fc);
+        color: white;
+      }
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .btn:hover {
+        opacity: 0.9;
+        transform: translateY(-1px);
+      }
+      .share-box {
+        background: rgba(0, 0, 0, 0.3);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        padding: 20px;
+        margin: 20px 0;
+        text-align: left;
+      }
+      .share-box h3 {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.6);
+        margin: 0 0 10px 0;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+      .link-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .link-input {
+        flex: 1;
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        padding: 10px 14px;
+        color: #4e9af1;
+        font-family: monospace;
+        font-size: 12px;
+        outline: none;
+      }
+      .copy-btn {
+        background: rgba(78, 154, 241, 0.2);
+        border: 1px solid rgba(78, 154, 241, 0.4);
+        color: #4e9af1;
+        border-radius: 8px;
+        padding: 10px 16px;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background 0.2s;
+      }
+      .copy-btn:hover {
+        background: rgba(78, 154, 241, 0.35);
+      }
+      .copy-btn.copied {
+        color: #4ecf7f;
+        border-color: rgba(78, 207, 127, 0.4);
+        background: rgba(78, 207, 127, 0.15);
+      }
+      .qr-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 16px;
+      }
+      .qr-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 10px;
+        text-align: center;
+        overflow: hidden;
+      }
+      .qr-card-label {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 8px;
+      }
+      .qr-card canvas,
+      .qr-card img {
+        border-radius: 6px;
+        padding: 6px;
+        background: white;
+        max-width: 100%;
+        height: auto !important;
+        display: block;
+        margin: 0 auto;
+      }
+      .qr-toggle {
+        background: none;
+        border: none;
+        color: rgba(255, 255, 255, 0.45);
+        font-size: 13px;
+        cursor: pointer;
+        text-decoration: underline;
+        padding: 0;
+        margin-top: 12px;
+      }
+      .qr-toggle:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      #qr-section {
+        display: none;
+      }
+      #qr-section.visible {
+        display: block;
+      }
+      .divider {
+        border: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        margin: 20px 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" style="max-width: 560px">
+      <div class="success-icon">✅</div>
+      <h2>File Encrypted & Uploaded Successfully</h2>
+
+      <div class="share-box">
+        <h3>🔗 Share download link</h3>
+        <div class="link-row">
+          <input
+            class="link-input"
+            id="share-link"
+            type="text"
+            readonly
+            value="{{ download_url }}"
+          />
+          <button class="copy-btn" id="copy-btn" onclick="copyLink()">
+            Copy
+          </button>
+        </div>
+
+        <div style="text-align: center">
+          <button class="qr-toggle" onclick="toggleQR()">
+            Show QR codes for mobile
+          </button>
+        </div>
+
+        <div id="qr-section">
+          <div class="qr-grid">
+            <div class="qr-card">
+              <div class="qr-card-label">Scan to decrypt & download</div>
+              <img src="data:image/png;base64,{{ download_qr }}" alt="Download QR" />
+            </div>
+            <div class="qr-card">
+              <div class="qr-card-label">Scan to view encrypted data</div>
+              <img src="data:image/png;base64,{{ view_qr }}" alt="View QR" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="divider" />
+
+      <a href="/download/{{ file_id }}" class="btn btn-primary"
+        >Download Decrypted File</a
+      >
+      <a href="/view/{{ file_id }}" class="btn btn-secondary"
+        >View Encrypted Data</a
+      >
+      <a href="/" class="btn btn-secondary">Upload Another File</a>
+      <p class="footer-text">Protected with local AES-GCM or XOR encryption</p>
+    </div>
+
+    <script>
+      var downloadUrl = "{{ download_url }}";
+
+      function copyLink() {
+        navigator.clipboard.writeText(downloadUrl).then(function () {
+          var btn = document.getElementById("copy-btn");
+          btn.textContent = "Copied!";
+          btn.classList.add("copied");
+          setTimeout(function () {
+            btn.textContent = "Copy";
+            btn.classList.remove("copied");
+          }, 2000);
+        });
+      }
+
+      function toggleQR() {
+        var section = document.getElementById("qr-section");
+        section.classList.toggle("visible");
+      }
+    </script>
+  </body>
+</html>

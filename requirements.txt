@@ -1,0 +1,5 @@
+flask
+pycryptodome
+boto3
+gunicorn
+qrcode[pil]

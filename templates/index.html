@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Secure Cloud Storage</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="lock-icon">🔐</div>
+      <h2>Secure Cloud Storage</h2>
+      <p class="subtitle">
+        Upload a file, choose an encryption method, and share it securely.
+      </p>
+      {% if error %}
+      <p class="error-msg">{{ error }}</p>
+      {% endif %}
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <div class="upload-area">
+          <input type="file" name="file" required />
+          <p>Supports all file types &mdash; max 50 MB</p>
+        </div>
+
+        <label class="field-label" for="method">Encryption method</label>
+        <select id="method" name="method" class="method-select">
+          {% for method in methods %}
+          <option value="{{ method }}">{{ labels[method] }}</option>
+          {% endfor %}
+        </select>
+
+        <button type="submit">Upload & Encrypt</button>
+      </form>
+      <p class="footer-text">
+        Protected with AES-GCM or XOR-based local encryption
+      </p>
+      <a href="/files" class="footer-link">Browse uploaded files</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Secure Cloud Storage - Files</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <style>
+      h2 {
+        margin-bottom: 6px;
+      }
+      .subtitle {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.45);
+        margin-bottom: 24px;
+      }
+      .file-list {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 24px;
+      }
+      .file-list th {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: rgba(255, 255, 255, 0.4);
+        padding: 8px 12px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .file-list td {
+        padding: 12px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.8);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        vertical-align: middle;
+      }
+      .file-list tr:hover td {
+        background: rgba(255, 255, 255, 0.03);
+      }
+      .file-id {
+        font-family: monospace;
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.35);
+      }
+      .btn-small {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: opacity 0.2s;
+        margin: 2px;
+      }
+      .btn-small:hover {
+        opacity: 0.8;
+      }
+      .btn-download {
+        background: linear-gradient(135deg, #4e9af1, #2575fc);
+        color: white;
+      }
+      .btn-view {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .empty {
+        text-align: center;
+        padding: 40px;
+        color: rgba(255, 255, 255, 0.3);
+        font-size: 14px;
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+      }
+      .back-link:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .count-badge {
+        display: inline-block;
+        background: rgba(78, 154, 241, 0.2);
+        border: 1px solid rgba(78, 154, 241, 0.3);
+        color: #4e9af1;
+        font-size: 11px;
+        padding: 2px 10px;
+        border-radius: 20px;
+        margin-left: 8px;
+        vertical-align: middle;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container" style="max-width: 720px">
+      <a href="/" class="back-link">← Back to upload</a>
+      <div style="font-size: 36px; margin-bottom: 10px">🗂️</div>
+      <h2>
+        Uploaded Files <span class="count-badge">{{ files|length }}</span>
+      </h2>
+      <p class="subtitle">
+        Encrypted files are stored locally in this app so you can download or
+        inspect them anytime.
+      </p>
+
+      {% if files %}
+      <table class="file-list">
+        <thead>
+          <tr>
+            <th>File</th>
+            <th>Uploaded</th>
+            <th>Method</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for file in files %}
+          <tr>
+            <td><span class="file-id">{{ file.filename }}</span></td>
+            <td>{{ file.uploaded }}</td>
+            <td>{{ file.method|upper }}</td>
+            <td>
+              <a href="/download/{{ file.id }}" class="btn-small btn-download"
+                >Download</a
+              >
+              <a href="/view/{{ file.id }}" class="btn-small btn-view"
+                >View encrypted</a
+              >
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty">No files uploaded yet.</div>
+      {% endif %}
+
+      <p class="footer-text">Protected with local AES-GCM or XOR encryption</p>
+    </div>
+  </body>
+</html>
