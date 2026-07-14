@@ -4,6 +4,8 @@ A secure file encryption and storage web app deployed on **AWS Elastic Beanstalk
 
 **Live Demo**: http://secure-cloud-env.eba-w997kjcm.us-east-1.elasticbeanstalk.com
 
+**Published Paper**: "Secure Hybrid Encryption Framework for Cloud-Based File Protection and Demand Forecasting on AWS EC2" — *Next-Gen Engineering and Technology (ICNEXT-2026)*
+
 ---
 
 ## Features
